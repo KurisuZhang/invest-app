@@ -49,7 +49,7 @@ function parseSinaQuotes(rawText: string): Record<string, string[]> {
 }
 
 function calcPercentChange(current: number | null, previous: number | null): number | null {
-  if (!current || !previous) return null
+  if (current === null || previous === null) return null
   return round(((current - previous) / previous) * 100)
 }
 
