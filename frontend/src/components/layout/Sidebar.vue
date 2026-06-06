@@ -97,7 +97,7 @@ const { fetchSecurities, createSecurity, deleteSecurity: removeSecurity } = stor
 
 const isCollapsed = ref(false)
 const showAddModal = ref(false)
-const newSec = ref({ code: '', name: '', type: 'etf' })
+const newSec = ref<{ code: string; name: string; type: 'fund' | 'stock' | 'etf' }>({ code: '', name: '', type: 'etf' })
 const addError = ref('')
 
 onMounted(async () => {
