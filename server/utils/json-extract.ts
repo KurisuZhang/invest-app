@@ -11,12 +11,20 @@ export function extractJSON(text: string): Record<string, unknown> {
     // fallback: extract first {...} block
   }
 
-  const match = text.match(/\{[\s\S]*\}/)
-  if (match) {
-    try {
-      return JSON.parse(match[0])
-    } catch {
-      // fall through
+  const start = text.indexOf('{')
+  if (start !== -1) {
+    let depth = 0
+    for (let i = start; i < text.length; i++) {
+      if (text[i] === '{') depth++
+      if (text[i] === '}') depth--
+      if (depth === 0) {
+        try {
+          return JSON.parse(text.substring(start, i + 1))
+        } catch {
+          // fall through
+        }
+        break
+      }
     }
   }
   throw new Error('无法从模型输出中提取 JSON')
