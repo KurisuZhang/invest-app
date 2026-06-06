@@ -1,7 +1,7 @@
 <template>
   <div class="card-section ai-summary-section">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-      <h2 style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">MiMo AI 智能汇总与投资简报</h2>
+    <div class="section-header">
+      <h2>MiMo AI 智能汇总与投资简报</h2>
       <span v-if="summary" class="ai-source-badge" :class="{ mock: summary?.isMock }">
         {{ summary?.isMock ? '本地仿真简报' : 'MiMo AI 实时简报' }}
       </span>
@@ -21,59 +21,59 @@
 
     <!-- Content -->
     <template v-else-if="summary?.sentiment?.battery || summary?.sentiment?.gold">
-    <!-- Sentiment Gauges -->
-    <div class="gauge-container">
-      <div class="gauge-item">
-        <div class="gauge-title" style="color: #f59e0b;">
-          <span class="dot gold-dot"></span>黄金板块
+      <!-- Sentiment Gauges -->
+      <div class="gauge-container">
+        <div class="gauge-item">
+          <div class="gauge-title" style="color: #f59e0b;">
+            <span class="dot gold-dot"></span>黄金板块
+          </div>
+          <svg viewBox="0 0 100 50" width="120" height="60">
+            <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#e5eaf2" stroke-width="10" stroke-linecap="round"/>
+            <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"
+              :stroke-dasharray="gaugeMaxOffset"
+              :stroke-dashoffset="goldGaugeOffset"
+              style="transition: stroke-dashoffset 1.5s cubic-bezier(0.25, 0.8, 0.25, 1); filter: drop-shadow(0 0 4px #f59e0b);"
+            />
+          </svg>
+          <div class="gauge-score" style="color: #f59e0b;">{{ summary?.sentiment?.goldScore ?? '--' }}%</div>
+          <div class="gauge-label">{{ goldSentimentLabel }}</div>
         </div>
-        <svg viewBox="0 0 100 50" width="120" height="60">
-          <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#e5eaf2" stroke-width="10" stroke-linecap="round"/>
-          <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"
-            :stroke-dasharray="gaugeMaxOffset"
-            :stroke-dashoffset="goldGaugeOffset"
-            style="transition: stroke-dashoffset 1.5s cubic-bezier(0.25, 0.8, 0.25, 1); filter: drop-shadow(0 0 4px #f59e0b);"
-          />
-        </svg>
-        <div class="gauge-score" style="color: #f59e0b;">{{ summary?.sentiment?.goldScore ?? '--' }}%</div>
-        <div class="gauge-label">{{ goldSentimentLabel }}</div>
-      </div>
-      <div class="gauge-item">
-        <div class="gauge-title" style="color: #10b981;">
-          <span class="dot battery-dot"></span>新能源电池
+        <div class="gauge-item">
+          <div class="gauge-title" style="color: #10b981;">
+            <span class="dot battery-dot"></span>新能源电池
+          </div>
+          <svg viewBox="0 0 100 50" width="120" height="60">
+            <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#e5eaf2" stroke-width="10" stroke-linecap="round"/>
+            <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round"
+              :stroke-dasharray="gaugeMaxOffset"
+              :stroke-dashoffset="batteryGaugeOffset"
+              style="transition: stroke-dashoffset 1.5s cubic-bezier(0.25, 0.8, 0.25, 1); filter: drop-shadow(0 0 4px #10b981);"
+            />
+          </svg>
+          <div class="gauge-score" style="color: #10b981;">{{ summary?.sentiment?.batteryScore ?? '--' }}%</div>
+          <div class="gauge-label">{{ batterySentimentLabel }}</div>
         </div>
-        <svg viewBox="0 0 100 50" width="120" height="60">
-          <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#e5eaf2" stroke-width="10" stroke-linecap="round"/>
-          <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round"
-            :stroke-dasharray="gaugeMaxOffset"
-            :stroke-dashoffset="batteryGaugeOffset"
-            style="transition: stroke-dashoffset 1.5s cubic-bezier(0.25, 0.8, 0.25, 1); filter: drop-shadow(0 0 4px #10b981);"
-          />
-        </svg>
-        <div class="gauge-score" style="color: #10b981;">{{ summary?.sentiment?.batteryScore ?? '--' }}%</div>
-        <div class="gauge-label">{{ batterySentimentLabel }}</div>
       </div>
-    </div>
 
-    <!-- Bulletin -->
-    <div v-if="summary?.bulletin?.length" style="margin-bottom: 16px;">
-      <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 8px;">今日核心简报</h3>
-      <ul style="list-style: disc; padding-left: 20px;">
-        <li v-for="(item, i) in summary.bulletin" :key="i" style="font-size: 13px; margin-bottom: 6px; line-height: 1.5;">{{ item }}</li>
-      </ul>
-    </div>
+      <!-- Bulletin -->
+      <div v-if="summary?.bulletin?.length" class="bulletin-section">
+        <h3 class="bulletin-title">今日核心简报</h3>
+        <ul class="bulletin-list">
+          <li v-for="(item, i) in summary.bulletin" :key="i" class="bulletin-item">{{ item }}</li>
+        </ul>
+      </div>
 
-    <!-- Analysis -->
-    <div v-if="summary?.analysis" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-      <div class="analysis-box battery-box">
-        <div class="box-title"><span class="dot battery-dot"></span>新能源电池分析</div>
-        <p class="analysis-text" v-html="highlightAnalysis(summary.analysis.battery)"></p>
+      <!-- Analysis -->
+      <div v-if="summary?.analysis" class="analysis-grid">
+        <div class="analysis-box battery-box">
+          <div class="box-title"><span class="dot battery-dot"></span>新能源电池分析</div>
+          <p class="analysis-text" v-html="highlightAnalysis(summary.analysis.battery)"></p>
+        </div>
+        <div class="analysis-box gold-box">
+          <div class="box-title"><span class="dot gold-dot"></span>黄金板块分析</div>
+          <p class="analysis-text" v-html="highlightAnalysis(summary.analysis.gold)"></p>
+        </div>
       </div>
-      <div class="analysis-box gold-box">
-        <div class="box-title"><span class="dot gold-dot"></span>黄金板块分析</div>
-        <p class="analysis-text" v-html="highlightAnalysis(summary.analysis.gold)"></p>
-      </div>
-    </div>
     </template>
   </div>
 </template>
@@ -115,3 +115,68 @@ function highlightAnalysis(text: string | null | undefined): string {
     .replace(/(利空|下跌|承压|回调|走弱|Bearish|悲观|抛压|大幅回落|暴跌|弱势)/g, '<span class="text-negative">$1</span>')
 }
 </script>
+
+<style scoped>
+.ai-summary-section {
+  position: relative;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.section-header h2 {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.bulletin-section {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--surface-soft);
+  border-radius: 8px;
+  border-left: 3px solid var(--green);
+}
+.bulletin-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+.bulletin-list {
+  list-style: none;
+  padding: 0;
+}
+.bulletin-item {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+  padding: 4px 0 4px 16px;
+  position: relative;
+}
+.bulletin-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 720px) {
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
