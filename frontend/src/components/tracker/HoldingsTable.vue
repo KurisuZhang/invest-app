@@ -47,7 +47,7 @@ defineEmits<{
 }>()
 
 function floatingPnl(h: Holding): number {
-  if (!props.currentPrice) return 0
+  if (props.currentPrice == null) return 0
   return props.currentPrice * h.shares - h.cost
 }
 </script>

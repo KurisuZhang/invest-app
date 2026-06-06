@@ -22,7 +22,7 @@
       </template>
       <div class="form-group"><label>手续费</label><input type="number" v-model="form.fee" step="0.01"></div>
     </div>
-    <button class="btn-primary" @click="submit">确认{{ mode === 'buy' ? '买入' : '卖出' }}</button>
+    <button class="btn-primary" @click="submit" :disabled="submitting">确认{{ mode === 'buy' ? '买入' : '卖出' }}</button>
   </div>
 </template>
 
@@ -30,6 +30,7 @@
 import { ref, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useTradesStore } from '../../stores/trades.js'
+import type { Trade } from '../../types/index.js'
 
 const emit = defineEmits<{
   submitted: []
@@ -39,6 +40,7 @@ const route = useRoute()
 const tradesStore = useTradesStore()
 
 const mode = ref<'buy' | 'sell'>('buy')
+const submitting = ref(false)
 
 interface TradeForm {
   date: string
@@ -59,24 +61,28 @@ const form = reactive<TradeForm>({
 })
 
 async function submit(): Promise<void> {
-  const secId = route.params.id as string
-  const trade: Record<string, unknown> = {
-    type: mode.value,
-    date: form.date,
-    fee: Number(form.fee) || 0
+  if (submitting.value) return
+  submitting.value = true
+  try {
+    const secId = route.params.id as string
+    const trade: Omit<Trade, 'id'> = {
+      type: mode.value,
+      date: form.date,
+      fee: Number(form.fee) || 0,
+      shares: Number(form.shares) || 0,
+      nav: Number(form.nav) || 0
+    }
+    if (mode.value === 'buy') {
+      trade.applyAmount = Number(form.applyAmount) || 0
+    } else {
+      trade.receivedAmount = Number(form.receivedAmount) || 0
+    }
+    await tradesStore.addTrade(secId, trade)
+    emit('submitted')
+    Object.assign(form, { applyAmount: '', receivedAmount: '', shares: '', nav: '', fee: 0 })
+  } finally {
+    submitting.value = false
   }
-  if (mode.value === 'buy') {
-    trade.applyAmount = Number(form.applyAmount) || 0
-    trade.shares = Number(form.shares) || 0
-    trade.nav = Number(form.nav) || 0
-  } else {
-    trade.receivedAmount = Number(form.receivedAmount) || 0
-    trade.shares = Number(form.shares) || 0
-    trade.nav = Number(form.nav) || 0
-  }
-  await tradesStore.addTrade(secId, trade as any)
-  emit('submitted')
-  Object.assign(form, { applyAmount: '', receivedAmount: '', shares: '', nav: '', fee: 0 })
 }
 </script>
 

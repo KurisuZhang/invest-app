@@ -12,7 +12,11 @@ import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { Chart, registerables } from 'chart.js'
 import type { CalcResult } from '../../types/index.js'
 
-Chart.register(...registerables)
+let chartRegistered = false
+if (!chartRegistered) {
+  Chart.register(...registerables)
+  chartRegistered = true
+}
 
 const props = defineProps<{
   calc: CalcResult

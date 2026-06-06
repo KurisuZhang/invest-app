@@ -19,6 +19,7 @@
 import { ref } from 'vue'
 import { useTradesStore } from '../../stores/trades.js'
 import { parseExcelFile, exportToExcel } from '../../composables/index.js'
+import type { Trade } from '../../types/index.js'
 
 const props = defineProps<{
   secId: string
@@ -47,7 +48,7 @@ async function handleExcelImport(event: Event): Promise<void> {
     const action = confirm(
       `从 ${file.name} 导入 ${trades.length} 条记录。\n\n确认：覆盖现有数据\n取消：追加到现有数据`
     )
-    await tradesStore.importTrades(props.secId, trades as any, action ? 'overwrite' : 'append')
+    await tradesStore.importTrades(props.secId, trades as Trade[], action ? 'overwrite' : 'append')
     alert('导入成功！')
     emit('imported')
   } catch (e) {

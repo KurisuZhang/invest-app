@@ -16,14 +16,14 @@
       <tbody>
         <tr v-for="t in trades" :key="t.id || t.date + t.sellNav">
           <td>{{ t.date }}</td>
-          <td>{{ t.buyNav ? t.buyNav.toFixed(4) : '--' }}</td>
+          <td>{{ t.buyNav != null ? t.buyNav.toFixed(4) : '--' }}</td>
           <td>{{ t.sellNav ? t.sellNav.toFixed(4) : '--' }}</td>
           <td>{{ t.shares.toFixed(2) }}</td>
           <td :class="{ positive: t.pnl > 0, negative: t.pnl < 0 }">
-            {{ t.pnl ? t.pnl.toFixed(2) : '--' }}
+            {{ t.pnl != null ? t.pnl.toFixed(2) : '--' }}
           </td>
           <td :class="{ positive: (t.returnRate ?? 0) > 0, negative: (t.returnRate ?? 0) < 0 }">
-            {{ t.returnRate ? t.returnRate.toFixed(2) + '%' : '--' }}
+            {{ t.returnRate != null ? t.returnRate.toFixed(2) + '%' : '--' }}
           </td>
           <td>
             <button class="btn-delete" @click="$emit('delete', t.id)" title="删除">✕</button>
