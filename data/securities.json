@@ -1,0 +1,13 @@
+{
+  "securities": [
+    {
+      "id": "sec_f8d9f004",
+      "code": "026265",
+      "name": "广发储能电池ETF",
+      "type": "fund",
+      "costPrice": 0,
+      "totalQuantity": 0,
+      "createdAt": "2026-06-06T17:59:55.155Z"
+    }
+  ]
+}
