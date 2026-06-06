@@ -28,7 +28,11 @@ function genId(prefix = 'sec_'): string {
 }
 
 function getTradesFile(secId: string): string {
-  return path.join(TRADES_DIR, `${secId}.json`)
+  const resolved = path.join(TRADES_DIR, `${secId}.json`)
+  if (!resolved.startsWith(TRADES_DIR)) {
+    throw new Error('Invalid secId')
+  }
+  return resolved
 }
 
 // Securities
@@ -57,7 +61,8 @@ export function updateSecurity(id: string, data: Partial<Security>): Security | 
   const all = readJSON<{ securities: Security[] }>(SECURITIES_FILE, { securities: [] })
   const idx = all.securities.findIndex((s) => s.id === id)
   if (idx === -1) return null
-  Object.assign(all.securities[idx], data, { id })
+  const { code, name, type } = data
+  Object.assign(all.securities[idx], { code, name, type })
   writeJSON(SECURITIES_FILE, all)
   return all.securities[idx]
 }
@@ -82,7 +87,7 @@ export function createTrade(secId: string, trade: Omit<Trade, 'id'>): Trade {
   const data = readJSON<{ trades: Trade[] }>(getTradesFile(secId), { trades: [] })
   const newTrade: Trade = {
     ...trade,
-    id: 'trade_' + crypto.randomBytes(4).toString('hex')
+    id: genId('trade_')
   }
   data.trades.push(newTrade)
   data.trades.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
@@ -95,6 +100,7 @@ export function updateTrade(secId: string, tid: string, data: Partial<Trade>): T
   const idx = fileData.trades.findIndex((t) => t.id === tid)
   if (idx === -1) return null
   Object.assign(fileData.trades[idx], data, { id: tid })
+  fileData.trades.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
   writeJSON(getTradesFile(secId), fileData)
   return fileData.trades[idx]
 }
@@ -115,8 +121,9 @@ export function importTrades(secId: string, trades: Trade[], mode: 'overwrite' |
       : { trades: [] }
 
   for (const t of trades) {
-    if (!t.id) t.id = 'trade_' + crypto.randomBytes(4).toString('hex')
-    data.trades.push(t)
+    const trade = { ...t }
+    if (!trade.id) trade.id = genId('trade_')
+    data.trades.push(trade)
   }
   data.trades.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
   writeJSON(getTradesFile(secId), data)
