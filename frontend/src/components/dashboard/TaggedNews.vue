@@ -31,7 +31,8 @@
         </div>
       </div>
     </div>
-    <div v-else style="color: var(--muted); font-size: 13px; padding: 20px 0;">请在设置中配置 MiMo API Key 以启用 AI 分析功能</div>
+    <div v-else-if="!loading && step === null" style="color: var(--muted); font-size: 13px; padding: 20px 0;">请在设置中配置 MiMo API Key 以启用 AI 分析功能</div>
+    <div v-else style="color: var(--muted); font-size: 13px; padding: 20px 0;">等待分析...</div>
   </div>
 </template>
 

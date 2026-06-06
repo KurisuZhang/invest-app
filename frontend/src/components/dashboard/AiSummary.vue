@@ -15,7 +15,7 @@
     </div>
 
     <!-- Empty State -->
-    <div v-else-if="!summary?.sentiment?.battery && !summary?.sentiment?.gold && !loading" class="empty-container">
+    <div v-else-if="!summary?.sentiment?.battery && !summary?.sentiment?.gold && !loading && step === null" class="empty-container">
       <div class="empty-text">请在设置中配置 MiMo API Key 以启用 AI 分析功能</div>
     </div>
 

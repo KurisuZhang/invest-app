@@ -17,6 +17,12 @@
 
     <TokenUsage :token-usage="market.tokenUsage" />
 
+    <!-- Error State -->
+    <div v-if="market.summaryError" class="card-section error-container">
+      <div class="error-text">分析失败: {{ market.summaryError }}</div>
+      <button class="btn-retry" @click="retrySummary">重试</button>
+    </div>
+
     <PriceChart :prices="market.prices" />
 
     <TaggedNews
@@ -46,8 +52,43 @@ import AiSummary from '../components/dashboard/AiSummary.vue'
 
 const market = useMarketStore()
 
+function getApiKey(): string {
+  return localStorage.getItem('mimo_api_key') || ''
+}
+
+function retrySummary() {
+  market.fetchSummary(getApiKey())
+}
+
 onMounted(() => {
   market.fetchPrices()
-  market.fetchNews()
+  market.fetchSummary(getApiKey())
 })
 </script>
+
+<style scoped>
+.error-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.error-text {
+  color: var(--red);
+  font-size: 13px;
+  flex: 1;
+}
+.btn-retry {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-retry:hover {
+  opacity: 0.9;
+}
+</style>

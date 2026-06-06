@@ -1,0 +1,94 @@
+{
+  "trades": [
+    {
+      "date": "2026-04-22",
+      "type": "buy",
+      "applyAmount": 5000,
+      "confirmAmount": 4998.5,
+      "shares": 4634.68,
+      "nav": 1.0785,
+      "fee": 1.5,
+      "id": "trade_ccdcc28a"
+    },
+    {
+      "date": "2026-04-24",
+      "type": "buy",
+      "applyAmount": 2000,
+      "confirmAmount": 1999.4,
+      "shares": 1863.72,
+      "nav": 1.0728,
+      "fee": 0.6,
+      "id": "trade_4cbb249a"
+    },
+    {
+      "date": "2026-04-29",
+      "type": "buy",
+      "applyAmount": 7000,
+      "confirmAmount": 6997.9,
+      "shares": 6770.41,
+      "nav": 1.0336,
+      "fee": 2.1,
+      "id": "trade_b0404854"
+    },
+    {
+      "date": "2026-05-11",
+      "type": "buy",
+      "applyAmount": 2000,
+      "confirmAmount": 1999.4,
+      "shares": 1836.33,
+      "nav": 1.0888,
+      "fee": 0.6,
+      "id": "trade_0315662a"
+    },
+    {
+      "date": "2026-05-13",
+      "type": "buy",
+      "applyAmount": 2000,
+      "confirmAmount": 1999.4,
+      "shares": 1828.61,
+      "nav": 1.0934,
+      "fee": 0.6,
+      "id": "trade_292e728d"
+    },
+    {
+      "date": "2026-05-22",
+      "type": "buy",
+      "applyAmount": 5000,
+      "confirmAmount": 4998.5,
+      "shares": 4583.26,
+      "nav": 1.0906,
+      "fee": 1.5,
+      "id": "trade_0d10ad3c"
+    },
+    {
+      "date": "2026-05-27",
+      "type": "buy",
+      "applyAmount": 4000,
+      "confirmAmount": 3998.8,
+      "shares": 3637.59,
+      "nav": 1.0993,
+      "fee": 1.2,
+      "id": "trade_19a13eff"
+    },
+    {
+      "date": "2026-06-01",
+      "type": "buy",
+      "applyAmount": 10000,
+      "confirmAmount": 9997,
+      "shares": 9336.88,
+      "nav": 1.0707,
+      "fee": 3,
+      "id": "trade_1fdb7145"
+    },
+    {
+      "date": "2026-06-05",
+      "type": "buy",
+      "applyAmount": 10000,
+      "confirmAmount": 9997,
+      "shares": 9607.88,
+      "nav": 1.0405,
+      "fee": 3,
+      "id": "trade_e26c0c87"
+    }
+  ]
+}
