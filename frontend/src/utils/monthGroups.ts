@@ -34,7 +34,7 @@ function isValidDateParts(year: number, month: number, day: number | null): bool
 function getMonthKey(value: unknown): string {
   if (typeof value !== 'string') return UNKNOWN_MONTH_KEY
 
-  const match = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(value.trim())
+  const match = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(value.trim())
   if (!match) return UNKNOWN_MONTH_KEY
 
   const year = Number(match[1])

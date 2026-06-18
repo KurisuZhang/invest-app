@@ -39,7 +39,9 @@ test('groupItemsByMonth puts invalid or missing dates into unknown month after v
     { id: 'valid', date: '2026-03-10' },
     { id: 'bad-month', date: '2026-13-01' },
     { id: 'empty', date: '' },
-    { id: 'bad-day', date: '2026-02-30' }
+    { id: 'bad-day', date: '2026-02-30' },
+    { id: 'bad-suffix', date: '2026-02-junk' },
+    { id: 'incomplete-date', date: '2026-02-' }
   ]
 
   const result = groupItemsByMonth(rows)
@@ -53,7 +55,7 @@ test('groupItemsByMonth puts invalid or missing dates into unknown month after v
   assert.equal(result.groups[1].isUnknown, true)
   assert.deepEqual(
     result.groups[1].items.map((row) => row.id),
-    ['missing', 'bad-month', 'empty', 'bad-day']
+    ['missing', 'bad-month', 'empty', 'bad-day', 'bad-suffix', 'incomplete-date']
   )
 })
 
