@@ -62,22 +62,6 @@ async function importAll(event: Event) {
 </template>
 
 <style scoped>
-.card-section {
-  background: var(--surface);
-  border-radius: 8px;
-  padding: 18px;
-  margin-bottom: 16px;
-  border: 1px solid var(--line);
-}
-
-.card-section h2 {
-  font-size: 16px;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  font-weight: 850;
-}
-
 .settings-desc {
   color: var(--muted);
   font-size: 13px;
@@ -89,36 +73,16 @@ async function importAll(event: Event) {
   gap: 8px;
 }
 
-.btn-primary {
-  background: var(--green);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 20px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.btn-primary:hover {
-  opacity: 0.9;
-}
-
-.btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 8px 20px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-secondary:hover {
-  border-color: var(--green);
-  color: var(--green);
+@media (max-width: 720px) {
+  .settings-actions {
+    flex-direction: column;
+  }
+  .settings-actions .btn-primary,
+  .settings-actions .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    display: flex;
+    min-height: 44px;
+  }
 }
 </style>

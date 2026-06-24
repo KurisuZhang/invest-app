@@ -33,22 +33,6 @@ function saveApiKey() {
 </template>
 
 <style scoped>
-.card-section {
-  background: var(--surface);
-  border-radius: 8px;
-  padding: 18px;
-  margin-bottom: 16px;
-  border: 1px solid var(--line);
-}
-
-.card-section h2 {
-  font-size: 16px;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  font-weight: 850;
-}
-
 .settings-desc {
   color: var(--muted);
   font-size: 13px;
@@ -76,24 +60,22 @@ function saveApiKey() {
   gap: 12px;
 }
 
-.btn-primary {
-  background: var(--green);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 20px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.btn-primary:hover {
-  opacity: 0.9;
-}
-
 .settings-status {
   color: var(--green);
   font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .form-group input {
+    max-width: 100%;
+  }
+  .settings-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .settings-row .btn-primary {
+    width: 100%;
+  }
 }
 </style>
