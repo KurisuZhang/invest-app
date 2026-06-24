@@ -72,8 +72,8 @@
         </template>
       </tbody>
     </table>
-    </div>
     <p v-else class="empty-text">暂无交易记录</p>
+    </div>
   </div>
 </template>
 
