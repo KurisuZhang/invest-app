@@ -118,22 +118,8 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.card-section {
-  background: var(--surface);
-  border-radius: 8px;
-  padding: 18px;
-  margin-bottom: 16px;
-  border: 1px solid var(--line);
-}
-.card-section h2 {
-  font-size: 16px;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  font-weight: 850;
-}
 .chart-container {
   position: relative;
-  height: 320px;
+  height: var(--chart-height, 320px);
 }
 </style>
