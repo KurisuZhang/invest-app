@@ -86,7 +86,6 @@ const props = defineProps<{
   summary: SummaryResult | null
   loading: boolean
   step: string | null
-  stepLabel: string
 }>()
 
 const gaugeMaxOffset = Math.PI * 40
@@ -177,6 +176,14 @@ function highlightAnalysis(text: string | null | undefined): string {
 @media (max-width: 720px) {
   .analysis-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .gauge-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
   }
 }
 </style>
