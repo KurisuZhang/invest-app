@@ -87,20 +87,6 @@ async function submit(): Promise<void> {
 </script>
 
 <style scoped>
-.card-section {
-  background: var(--surface);
-  border-radius: 8px;
-  padding: 18px;
-  margin-bottom: 16px;
-  border: 1px solid var(--line);
-}
-.card-section h2 {
-  font-size: 16px;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  font-weight: 850;
-}
 .form-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
 .form-tabs button {
   padding: 6px 16px; border: 1px solid var(--line); border-radius: 6px;
@@ -114,16 +100,17 @@ async function submit(): Promise<void> {
   margin-bottom: 12px;
 }
 .form-fields .form-group label { font-size: 11px; }
-.btn-primary {
-  background: var(--green);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 20px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.2s;
+
+@media (max-width: 720px) {
+  .form-fields {
+    grid-template-columns: 1fr;
+  }
+  .form-fields .form-group label {
+    font-size: 13px;
+  }
+  .form-tabs button {
+    flex: 1;
+    min-height: 44px;
+  }
 }
-.btn-primary:hover { opacity: 0.9; }
 </style>
