@@ -124,6 +124,13 @@ body {
 }
 .btn-secondary:hover { background: var(--bg); }
 
+.btn-delete {
+  background: none; border: 1px solid #e5e7eb;
+  border-radius: 4px; padding: 4px 8px; cursor: pointer;
+  color: #9ca3af; font-size: 12px; transition: all 0.2s;
+}
+.btn-delete:hover { background: #fee2e2; border-color: #ef4444; color: #ef4444; }
+
 /* Settings */
 .settings h1 { font-size: 24px; font-weight: 800; margin-bottom: 20px; }
 .settings-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
@@ -331,3 +338,133 @@ td:first-child { text-align: left; }
 .positive { color: var(--red); font-weight: 700; }
 .negative { color: #128257; font-weight: 700; }
 .empty-text { color: var(--muted); font-size: 14px; text-align: center; padding: 24px; }
+
+/* ===== Mobile Adaptation ===== */
+:root {
+  --chart-height: 300px;
+}
+
+/* ≤720px: tablet / large phone */
+@media (max-width: 720px) {
+  :root {
+    --chart-height: 200px;
+  }
+
+  /* Sidebar: hide on mobile */
+  .sidebar {
+    display: none !important;
+  }
+
+  /* Typography */
+  body {
+    font-size: 14px;
+  }
+
+  /* Touch targets */
+  button, .btn, .btn-primary, .btn-secondary, .btn-nav, a.nav-link, [role="button"] {
+    min-height: 44px;
+  }
+  input, select, textarea {
+    min-height: 44px;
+  }
+
+  /* Delete buttons always visible on mobile (no hover) */
+  .nav-delete,
+  .btn-delete {
+    opacity: 1 !important;
+    color: #9ca3af !important;
+  }
+
+  /* Dashboard */
+  .stat-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .chart-container {
+    height: var(--chart-height);
+  }
+  .gauge-container {
+    gap: 16px;
+  }
+  .gauge-score {
+    font-size: 22px;
+  }
+
+  /* Hero card */
+  .hero-value {
+    font-size: 28px;
+  }
+
+  /* Form fields: single column */
+  .form-fields {
+    grid-template-columns: 1fr;
+  }
+  .form-fields .form-group label {
+    font-size: 13px;
+  }
+
+  /* Tables: horizontal scroll hint */
+  .table-scroll-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-scroll-wrapper table {
+    min-width: 600px;
+  }
+  .table-scroll-hint {
+    display: block;
+  }
+
+  /* Settings */
+  .settings .form-group {
+    max-width: 100%;
+  }
+  .settings .form-group input {
+    max-width: 100%;
+  }
+  .settings-actions {
+    flex-direction: column;
+  }
+  .settings-actions button,
+  .settings-actions label {
+    width: 100%;
+    justify-content: center;
+    display: flex;
+  }
+
+  /* Submit button full width */
+  .trade-form .btn-primary {
+    width: 100%;
+  }
+
+  /* Tracker header buttons */
+  .current-price .btn-nav {
+    min-height: 36px;
+    padding: 6px 14px;
+  }
+}
+
+/* ≤480px: small phone */
+@media (max-width: 480px) {
+  .stat-row {
+    grid-template-columns: 1fr;
+  }
+  .hero-value {
+    font-size: 24px;
+  }
+  .dashboard-header h1 {
+    font-size: 22px;
+  }
+  .gauge-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Table scroll hint: hidden by default, shown on mobile via media query above */
+.table-scroll-hint {
+  display: none;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 6px 0;
+}
